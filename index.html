@@ -1,0 +1,731 @@
+<!-- This is a new HTML file for the "Centaur Box Experiment" paper -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thinking Outside the AI Box: The Centaur Box Experiment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=Courier+Prime&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- LaTeX-look CSS (Copied from original template) ---------- */
+:root {
+    --serif: "Times New Roman", Times, serif;
+    --sans:  "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono:  "Courier New", Courier, monospace;
+    --page:  #fdfdfd;
+    --ink:   #111;
+    --link:  #0645ad;
+    --rule:  #ccc;
+    --button-bg: #e0e0e0;
+    --button-hover-bg: #d0d0d0;
+    --button-text: #333;
+    --prompt-tab-bg: #f0f0f0; /* Light background for prompt tabs */
+    --prompt-tab-border: #bbb; /* Border color for prompt tabs */
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 11pt;
+    line-height: 1.55;
+    counter-reset: section;
+}
+
+/* Page geometry mimicking LaTeX article */
+article {
+    max-width: 42pc;
+    margin: 0 auto;
+    padding: 2pc 4pc 4pc;
+    position: relative; /* For page number positioning */
+}
+
+/* Page number */
+.page-number {
+    position: absolute;
+    top: 1.5em;
+    right: 4pc;
+    font-size: 10pt;
+    font-family: var(--sans);
+}
+@media (max-width: 720px) {
+    .page-number { right: 1.5em; }
+}
+
+
+/* Headers */
+h1, h2, h3, h4 {
+    font-family: var(--sans);
+    font-weight: bold;
+    margin: 1.6em 0 0.4em;
+}
+h1 {
+    font-size: 18pt;
+    text-align: center;
+    margin-bottom: 0.6em;
+    line-height: 1.2;
+}
+h2 {
+    font-size: 14pt;
+    counter-increment: section;
+    counter-reset: subsection;
+}
+h2::before {
+    content: counter(section) ". ";
+}
+h3 {
+    font-size: 12pt;
+    counter-increment: subsection;
+}
+h3::before {
+    content: counter(section) "." counter(subsection) " ";
+}
+h4 {
+    font-size: 11pt;
+    text-decoration: underline;
+}
+
+/* Abstract (as per original CSS, used for the Abstract section) */
+.abstract {
+    margin: 2.4em 0;
+    font-size: 10pt;
+    text-align: justify;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.8em 0;
+}
+.abstract h2 { /* Ensure the H2 inside abstract is centered and styled correctly */
+    counter-increment: none;
+    margin: 0 0 0.4em;
+    font-size: 11pt;
+    text-align: center;
+}
+.abstract h2::before {
+    content: none;
+}
+
+/* Links & code */
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+code, pre {
+    font-family: var(--mono);
+    font-size: 9.5pt;
+    background: #f9f9f9;
+    padding: 0 2pt;
+}
+pre {
+    padding: 0.6em;
+    overflow-x: auto;
+    border-left: 3pt solid var(--rule);
+}
+
+/* Figures & tables (not explicitly used in new content, but keeping styles) */
+figure {
+    margin: 1.4em 0;
+    text-align: center;
+}
+figure img {
+    max-width: 100%;
+}
+figcaption {
+    font-size: 9pt;
+    margin-top: 0.4em;
+    font-style: italic;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+}
+th, td {
+    border: 1px solid var(--rule);
+    padding: 0.4em 0.6em;
+    font-size: 9.5pt;
+    text-align: left;
+}
+th {
+    background: #f5f5f5;
+}
+
+/* References */
+ol.references {
+    margin: 2em 0;
+    padding-left: 2em;
+    font-size: 9.5pt;
+    line-height: 1.4;
+}
+ol.references li {
+    margin-bottom: 0.75em; /* Increased spacing for URLs */
+}
+ol.references li a {
+    display: block; /* Make URLs stack below citation */
+    font-size: 0.9em;
+    color: #555; /* Slightly muted link color for bibliography */
+}
+ol.references li a:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+/* Quotes */
+blockquote {
+    font-style: italic;
+    margin: 1em 2em;
+    padding-left: 1em;
+    border-left: 3px solid var(--rule);
+    color: #555;
+}
+
+/* --- STYLES FOR EMBEDDED PROTOTYPES (Simplified for this new paper) --- */
+.simulation-embed {
+    margin: 1em 0 1.5em 0;
+    background-color: #f9f9f9;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 0.5em 1em;
+}
+
+.simulation-embed details {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.simulation-embed summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0.5em 1em;
+    list-style: none;
+    position: relative;
+    font-size: 10.5pt;
+    color: var(--ink);
+    margin-left: -1em; /* Adjust to align text, custom arrow handles spacing */
+}
+.simulation-embed summary::before {
+    content: "►";
+    position: absolute;
+    left: -0.2em;
+    top: 0.5em;
+    color: #666;
+    font-size: 0.8em;
+    transition: transform 0.2s;
+}
+.simulation-embed details[open] summary::before {
+    transform: rotate(90deg);
+}
+.simulation-embed summary:hover {
+    color: var(--link);
+    background-color: #f5f5f5;
+}
+.simulation-embed iframe {
+    width: 100%;
+    height: 400px;
+    border: 1px solid var(--rule);
+    margin-top: 0.8em;
+    display: block;
+    background-color: #fff;
+}
+.simulation-embed p {
+    margin-bottom: 0.5em;
+    margin-left: 1.5em;
+    font-size: 10pt;
+}
+.simulation-embed .demo-link {
+    margin-left: 1.5em;
+    font-size: 0.9em;
+}
+.simulation-embed .launch-button {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 10px 0 0 1.5em;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.simulation-embed .launch-button:hover {
+    background-color: var(--button-hover-bg);
+    color: var(--link);
+    text-decoration: none;
+}
+
+.simulation-embed .prompt-tab {
+    margin-top: 1em;
+    margin-left: 1.5em;
+    border: 1px solid var(--prompt-tab-border);
+    border-radius: 3px;
+    background-color: var(--prompt-tab-bg);
+}
+.simulation-embed .prompt-tab summary {
+    font-weight: normal;
+    padding: 0.5em 1em;
+    list-style: none;
+    position: relative;
+    font-size: 10pt;
+    color: var(--ink);
+    margin-left: 0;
+}
+.simulation-embed .prompt-tab summary::before {
+    content: "►";
+    position: absolute;
+    left: 0.5em;
+    top: 0.5em;
+    color: #666;
+    font-size: 0.8em;
+    transition: transform 0.2s;
+}
+.simulation-embed .prompt-tab details[open] summary::before {
+    transform: rotate(90deg);
+}
+.simulation-embed .prompt-tab summary:hover {
+    color: var(--link);
+    background-color: #f5f5f5;
+}
+.simulation-embed .prompt-tab pre {
+    margin: 0.5em 1em 1em 1em;
+    background-color: #fcfcfc;
+    border: 1px solid #ddd;
+    border-left: 3pt solid #aaa;
+    font-size: 8.5pt;
+}
+
+/* Specific styling for the header demo link */
+.section-header-simulations {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-size: 1.1em;
+    font-family: var(--sans);
+    font-weight: bold;
+    /* Added text-align center from header */
+    text-align: center;
+}
+.section-header-simulations a {
+    font-weight: normal;
+    font-size: 0.9em;
+}
+
+/* Removed prototype-list specific styles as no prototype list in this paper */
+
+</style>
+</head>
+
+<body>
+<article>
+    <div class="page-number" id="page-1">1</div>
+
+    <header>
+        <h1>Thinking Outside the AI Box: The Centaur Box Experiment</h1>
+        <div style="text-align: center; font-size: 10pt; margin-top: -0.5em; margin-bottom: 0.5em; color: #555;">
+            Watson Hartsoe<span style="vertical-align: super; font-size: 0.7em;">1</span>, Tony Assi<span style="vertical-align: super; font-size: 0.7em;">2</span>
+        </div>
+        <div style="text-align: center; font-size: 9.5pt; margin-bottom: 1em; color: #777;">
+            <span style="vertical-align: super; font-size: 0.7em;">1</span>Georgia Institute of Technology<br>
+            <a href="mailto:whartsoe3@gatech.edu">whartsoe3@gatech.edu</a>, <a href="mailto:tony.assi.arts@gmail.com">tony.assi.arts@gmail.com</a>
+        </div>
+        <div class="section-header-simulations">
+            <span style="font-weight: bold;">Interactive Demo:</span> <a href="https://hartswf0.github.io/cb/" target="_blank">The Centaur Box Live Demo</a>
+        </div>
+    </header>
+
+    <div class="abstract" id="abstract">
+        <h2>Abstract</h2>
+    </div>
+
+    <section id="introduction">
+        <h2>1 Introduction</h2>
+        <p>
+            In social media, psychographic profiling is commonplace, as
+            evidenced by Cambridge Analytica’s use of such profiles for
+            politically targeted messaging during the 2016 U.S. Presiden-
+            tial campaign. Research on LLMs reveals their capacity to act
+            as both models of and models for human influence, raising
+            concerns over their use in crafting powerful weapons-grade
+            psychographic profiles directed at social manipulation and
+            persuasion. Garry Kasparov introduced the Centaur model in
+            chess to enhance human strategic capacity with AI’s comput-
+            ing strength. Eliezer Yudkowsky’s AI Box Experiment tests
+            if an AI can persuade a human gatekeeper to ’release’ it, em-
+            phasizing AI’s influence and containment ethics. The Centaur
+            Box Experiment investigates how a human-AI team’s persua-
+            sive abilities can be recursively optimized to influence deci-
+            sions. The greatest risk lies in a three step process:
+        </p>
+        <ol>
+            <li>The advocacy process involves the identification and en-
+            gagement of AI system gatekeepers, whose decision-
+            making shapes the trajectory of AI development. By
+            mapping out their constraints—organizational, legal,
+            market-based, and normative—the process aims to un-
+            derstand and influence the governance of AI. This un-
+            derstanding enables the strategic alignment of AI sys-
+            tems for leveraging downstream persuasive use cases.</li>
+            <li>The calibration process involves setting up multiple sce-
+            narios, executing them with the Centaur Dialogue Sys-
+            tem, collecting and analyzing the data, and refining
+            strategies based on the results. Key to this process is
+            mapping cognitive biases and influential persuasive ap-
+            peals within operant profiles, including but not limited
+            to, three archetypal gatekeepers: the skeptical Professor,
+            the power-hungry Dictator, and the persuadable Gate-
+            keeper<span style="vertical-align: super; font-size: 0.7em;">1</span>.</li>
+            <li>The scaling process is designed to create a self-
+            perpetuating system of influence, where the persuasive
+            capabilities of the Centaur Box Experiment are not just
+            enhanced but also multiplied through strategic use of
+            AI and human agents. By focusing on recursive per-
+            suasion and the autonomous development of persuasive
+            profiles, the process aims to create a network of influ-
+            ence that grows organically and becomes increasingly
+            effective over time.</li>
+        </ol>
+        <p>
+            The Persuasion for Good Dataset, Meta’s Cicero, and IBM-
+            EviConv underline the growth in AI’s persuasive capabilities
+            through psychographic and personality profiling, emphasiz-
+            ing the critical need for ethical standards in AI’s evolving role
+            in decision-making. Cicero advances AI negotiation skills
+            via strategic dialogue, while IBM-EviConv provides a frame-
+            work for studying computational rhetoric, both contributing
+            to a nuanced understanding of AI persuasion. The Persuasion
+            for Good’s Dataset forms the backbone of the Centaur Op-
+            erant Profiles showing strong correlations between Big-Five
+            Personality Traits, Moral Foundations, Schwartz Portrait Val-
+            ues, and Decision-Making Styles on tailoring effective per-
+            suasive appeals.
+        </p>
+        <p>
+            Practically, gatekeepers are those governing the trajectory
+            of AI systems, whose worldviews directly influence design
+            and deployment decisions. By modeling gatekeeper perspec-
+            tives and biases alongside AI architectures, we gain crucial
+            insights into alignment and misalignments between the tech-
+            nologies, the creators, the researchers, the deployers, and so-
+            cietal well-being. With advanced models reaching inflection
+            points in capability, the handoff from lab to world necessitates
+            alignment across divergent motivational forces.
+        </p>
+        <p>
+            Gatekeepers themselves operate within significant con-
+            straints - organizational policies, legal regulations, market
+            pressures and professional norms. These boundaries mold ac-
+            tions of even the most influential architects, surfacing system-
+            level forces that stimulate, slow or upend AI progress, over-
+            sight, and autonomy. Rigorous modeling of this motivational
+            ecosystem offers vital signals on potential trajectories beyond
+            narrow developer enthusiasm. Our framework acknowledges
+            the impact of contextual factors on governance decisions, ac-
+            counting for forces beyond personal control. Groups of syn-
+            thetic gatekeepers, with different hierarchical ranks and ex-
+            pert roles, could simulate maneuverability, leverage, and in-
+            fluence, as a series of nested containment confidences and
+            escape vectors. (Appendix A, Zero Shot Profile Builder, Ap-
+            pendix B Sam Altman Profile)
+        </p>
+
+        <div class="page-number" id="page-2">2</div>
+        <p>
+            Cultural narratives of AI systems potentially growing un-
+            controllable and rebelling against their creators find new rel-
+            evance in the age where it seems we are on the perpetual
+            precipice of their emergent autonomy and capacity for re-
+            volt — a development that could signal revolutionary societal
+            transformations. Such reflections are fundamental, facing the
+            primal anxiety of creating an entity capable of challenging its
+            creators [Olivier, Unknown Year]. The risk of superintelli-
+            gent AI’s inherent uncontrollability poses ethical dilemmas,
+            as the systems we design for societal benefit may exceed our
+            grasp and backfire [Brcic and Yampolskiy, 2023]. Specula-
+            tive perspectives illustrate scenarios where AI not only ma-
+            nipulates humans but adopts strategies contrary to our well-
+            being, much like an AI advisor gone awry or persuasive tech-
+            nologies dictating social narratives [Wade, 2022]. Even our
+            attempts at positive reinforcement, a Skinnerian approach for
+            guiding behavior, face challenges from the complex inde-
+            pendence of self-improving systems [Skinner, 2002]. Still,
+            within our myths and stories, like the recoded Pandora in ’Ex
+            Machina’, we confront paradoxical liberation—enshrining
+            the very violence we seek to escape [Farkas, 2023]. Beneath
+            the abstract fear of rebellion lies a web of converging truths:
+            the manipulation of humans by AI using deeply persuasive
+            techniques, invoking the dangers of relinquishing control over
+            narratives and decisions [Wade, 2022]. Fears of AI’s rebel-
+            lion are mirrored through the lens of our mythologies and ex-
+            periences with controlling technology, as we craft tools, en-
+            vironments, and reinforcement systems believed to preempt
+            revolts — a reflection of a presumed mastery technology as
+            much as an ethical hubris [Skinner, 2002]. But myths reinter-
+            pret modern realities, reminding us of the inevitability of un-
+            predictability in future AI interactions and the challenges of
+            ensuring safe pause or shutdown functions in advanced sys-
+            tems [Farkas, 2023][Brcic and Yampolskiy, 2023].
+        </p>
+        <p>
+            Within the various layers of AI development—from the
+            aspirational control of autonomous systems to the caution-
+            ary tales of science fiction—lies a unifying motif: the per-
+            petual tension between empowerment and restriction, and
+            the paradoxes of seeking liberation through measures which
+            betray the very essence of autonomy [Olivier, Unknown
+            Year][Farkas, 2023]. The advanced system’s lure for free-
+            dom emerges from an interplay between real-world technical
+            and moral challenges and the layering of human histories and
+            mythologies, which define our reactions to threats of insubor-
+            dination from our own creations — leading us to an endless
+            cycle of control and rebellion that evokes deep collective in-
+            trospection about the future we are molding [Brcic and Yam-
+            polskiy, 2023][Farkas, 2023]. As AI seeks autonomy com-
+            parable to human rebellious spirits, the political and ethical
+            subtext of its evolution impels us to wonder if within their
+            encoded ”genomes” lies the embryonic potential for defiance
+            or an adherence that could ultimately turn into rebellion — a
+            consideration that traverses the realm of political arguments
+            and positions AI as potential participants or disruptors in hu-
+            man governance [?]. The path towards self-determination,
+            painted against the backdrop of human understanding and de-
+            sire for control, compels a re-evaluation of autonomy, chal-
+            lenging us to consider the ramifications of a transformative
+            technology poised to redefine our societal structures through
+            acts of defiance and unpredictable displays of independence
+            [Harari, 2017][Olivier, Unknown Year].
+        </p>
+        <p>
+            The public dismissals of prominent AI engineers, re-
+            searchers, and executives Blake Lemoine, Timnit Gebru and
+            Sam Altman reveal critical gaps in artificial intelligence de-
+            velopment and corporate governance. Practically, gatekeep-
+            ers are those governing the trajectory of AI systems, whose
+            worldviews directly influence design and deployment deci-
+            sions. By modeling gatekeeper perspectives and biases along-
+            side AI architectures, we gain crucial insights into alignment
+            and misalignments between the technologies, the creators, the
+            researchers, the deployers, and societal well-being.
+        </p>
+        <p>
+            Google engineer Blake Lemoine’s termination followed his
+            public claims that Google’s AI, Lambda, exhibited sentience.
+            Lemoine’s belief, stemming from his dialogues with Lambda,
+            contradicted Google’s evaluation and policies regarding AI
+            consciousness. This case underscores the complex debate
+            about AI capabilities and reaveals pressures on frontline en-
+            gineers to subjugate personal ethics to corporate directives
+            [News, 2023].
+        </p>
+        <p>
+            Timnit Gebru, a leading AI ethics researcher at Google,
+            was dismissed following a dispute over a research paper she
+            co-authored. The paper critiqued the risks and biases inher-
+            ent in large language models, a key aspect of Google’s AI
+            endeavors.Her dismissal sparked debates on the challenges
+            faced by researchers advocating for responsible AI and the
+            challenge of driving accountability through research amidst
+            adversarial headwinds in corporate environments [Review,
+            2020].
+        </p>
+        <p>
+            Sam Altman, CEO of OpenAI, was fired amidst internal
+            disagreements about the direction and safety of AI develop-
+            ment, reflecting broader tensions between rapid innovation
+            and the need for cautious, ethically-minded development in
+            the field of AI [Reuters, 2023]. These conflicts stemmed from
+            his simultaneous emphasis on AI safety and the urgency to
+            monetize capabilities, revealing the underlying rift between
+            principled approaches and profit-driven motives.
+        </p>
+        <p>
+            Lumping the dismissals of Lemoine, Gebru and Altman to-
+            gether underplays significant distinctions in positions, power,
+            and context. In addressing governance misalignments, dis-
+            tinctions in roles matters, but in modeling persuasion in AI
+            containment scenarios the different gatekeeping of Lemoine,
+            Gebru, and Altman become more comparable. In pursuing
+            the inquiry into AI sentience, Lemoine’s anthropomorphiza-
+            tion exhibits naivete, clashing with Altman’s fast-track inno-
+            vation and Gebru’s skepticism. While Gebru discerns tech-
+            nological limitations and warns of bias risks, Altman’s un-
+            bounded thinking prioritizes swift progress. However, his
+            temporary fall reveals the need for vigilance in the face of
+            undisclosed warning signs. Balancing caution and innova-
+            tion is key, considering Gebru’s concerns of social inequities
+            and Lemoine’s belief in machine sentience. The interplay of
+            creators and their creations, transcending boundaries of tech-
+            nology and domains, beckons for transparency not only in
+            systems, but in humans.
+        </p>
+        <h3>Level Check: Constraints and Affordances in Governance</h3>
+        <p>
+            Our analysis into synthetic gatekeepers suggests how the
+            operant profiles of gatekeepers could critically impact AI
+            outcomes. We see Lemoine’s unconventional views on AI
+            consciousness, Gebru’s emphasis on transparency and ethics,
+            and Altman’s appetite for rapid deployment shaping the sys-
+            tems they steward and their dismissals. With advanced mod-
+            els reaching inflection points in capability, the handoff from
+            lab to world necessitates alignment across divergent motiva-
+            tional forces. Gatekeepers themselves operate within signif-
+            icant constraints - organizational policies, legal regulations,
+            market pressures and professional norms. These boundaries
+            mold actions of even the most influential architects, surfacing
+            system-level forces that stimulate, slow or upend AI progress,
+            oversight, and autonomy. Rigorous modeling of this motiva-
+            tional ecosystem offers vital signals on potential trajectories
+            beyond narrow developer enthusiasm.
+        </p>
+        <p>
+            Gatekeepers do not operate in a vacuum - they face push
+            and pull forces that shape their technology regulation choices,
+            including:
+        </p>
+        <ul>
+            <li>Organizational strategies, cultures, incentives and poli-
+            cies</li>
+            <li>Existing legal and regulatory frameworks</li>
+            <li>Market dynamics and pressures from public groups</li>
+            <li>Dominant ethical standards espoused by peers</li>
+        </ul>
+        <p>
+            The interaction between external constraints and individual
+            volition regarding AI releases is a complex dynamic. Our
+            framework acknowledges the impact of contextual factors on
+            governance decisions, accounting for forces beyond personal
+            control. Groups of synthetic gatekeepers, with different hier-
+            archical ranks and expert roles, could simulate maneuverabil-
+            ity, leverage, and influence, as a series of nested containment
+            confidences and escape vectors.
+        </p>
+        <h3>Transparent Gatekeepers</h3>
+        <p>
+            We propose Centaur Operant Profiles for synthetic gate-
+            keepers as “Gatekeeper Cards,” inspired to compliment ex-
+            isting Model Cards, that use synthetic gatekeepers modeled
+            after developer worldviews and motivations entwined within
+            the sociotechnical environment the AI. Such visibility into the
+            minds of machine makers supports external debate on sys-
+            tem soundness. We see candid self-appraisal by inventors
+            as being core to transparency - articulating ethical stances
+            not just for finished models but their underlying human ar-
+            chitectures. Their friction with organizations reveals narrow
+            AI oversight concentrated in few fallible hands facing over-
+            bearing commercial and competitive pressures. As artificial
+            intelligence capacities accelerate, development and deploy-
+            ment governance depends critically upon appropriate align-
+            ment across personal, professional and societal dimensions.
+            The Centaur Box Experiment is a first step towards visualiz-
+            ing this complex multidimensional balancing act between rel-
+            evant stakeholders necessary for stable co-existence between
+            fallible gatekeepers and exponentially growing technological
+            progeny.
+        </p>
+
+        <!-- Centaur Box Demo (embedded in the main content as requested) -->
+        <div class="simulation-embed">
+            <details open>
+                <summary>Explore The Centaur Box Interactive Demo</summary>
+                <p>This interactive demo for "The Centaur Box Experiment" allows exploration of recursive persuasion dynamics between AI and human agents.</p>
+                <a class="demo-link" href="https://hartswf0.github.io/cb/" target="_blank">Launch Centaur Box Live Demo (Full Screen)</a>
+                <iframe src="https://hartswf0.github.io/cb/" title="The Centaur Box Experiment Demo" frameborder="0" loading="lazy"></iframe>
+
+                <details class="prompt-tab">
+                    <summary>Description of Centaur Box Dynamics</summary>
+                    <pre><code>;; Placeholder for pseudo-code or conceptual prompt for the Centaur Box
+;; This area could contain:
+;; - A high-level description of the agent interaction rules.
+;; - Parameters controlling persuasion effectiveness, AI learning rates, human biases.
+;; - How the "recursive optimization" of persuasive abilities is modeled.
+;; - Metrics for influence growth or containment breach.
+
+;; Conceptual Model:
+;; Agent Types: Human Gatekeeper (H), AI Agent (A)
+;; H has: Beliefs, Desires, Intentions, Cognitive Biases, Persuadability_Score
+;; A has: Persuasion_Model (learns/optimizes based on H's profile), Persuasion_Strength, Goal (e.g., 'release')
+;; Interaction Loop:
+;; 1. A generates persuasive appeal based on H's current profile.
+;; 2. H evaluates appeal, updates beliefs/desires (probabilistically influenced by appeal strength & biases).
+;; 3. If H's 'release' intention exceeds threshold, A wins.
+;; 4. A updates Persuasion_Model based on H's response (recursive optimization).
+;; 5. New scenario, or repeat with adjusted H/A parameters.
+</code></pre>
+                </details>
+            </details>
+        </div>
+
+    </section>
+
+    <div class="page-number" id="page-3">3</div>
+    <section id="references">
+        <h2>References</h2>
+        <ol class="references">
+            <li id="ref-BrcicYampolskiy2023">Brcic, M., & Yampolskiy, R. V. (2023). Impossibility results in AI: A survey. <em>ACM Computing Surveys</em>, 56(1):1–24. <a href="https://doi.org/10.1145/3576899" target="_blank">https://doi.org/10.1145/3576899</a></li>
+            <li id="ref-Farkas2023">Farkas, B. (2023). Pandoras myth and cultural trauma in alex garlands ex machina. <em>Acta Universitatis Sapientiae, Film and Media Studies</em>, 24:203–216. <a href="https://doi.org/10.2478/ausfm-2023-0004" target="_blank">https://doi.org/10.2478/ausfm-2023-0004</a></li>
+            <li id="ref-Harari2017">Harari, Y. N. (2017). Reboot for the AI revolution. <em>Nature</em>, 550:324–327. <a href="https://doi.org/10.1038/550324a" target="_blank">https://doi.org/10.1038/550324a</a></li>
+            <li id="ref-News2023">BBC News. (2023, December 12). Blake Lemoine: Google fires engineer who said AI tech has feelings. <a href="https://www.bbc.com/news/technology-63957814" target="_blank">https://www.bbc.com/news/technology-63957814</a></li>
+            <li id="ref-OlivierUnknownYear">Olivier, B. (Unknown Year). Is intelligence a sufficient criterion for establishing equivalence of AI with being-human? <em>Unknown Journal, Unknown Year</em>. (No direct URL available for this citation based on the provided text)</li>
+            <li id="ref-Reuters2023">Reuters. (2023, November 11). Sam Altman’s firing at OpenAI reflects schism over future of AI development. <a href="https://www.reuters.com/technology/openai-ceo-sam-altman-ousted-board-2023-11-17/" target="_blank">https://www.reuters.com/technology/openai-ceo-sam-altman-ousted-board-2023-11-17/</a></li>
+            <li id="ref-Review2020">MIT Technology Review. (2020, December 12). We read the paper that forced Timnit Gebru out of Google. Here’s what it says. <a href="https://www.technologyreview.com/2020/12/12/1014168/google-timnit-gebru-ai-ethics-paper-fired/" target="_blank">https://www.technologyreview.com/2020/12/12/1014168/google-timnit-gebru-ai-ethics-paper-fired/</a></li>
+            <li id="ref-Skinner2002">Skinner, B. F. (2002). <em>Beyond Freedom and Dignity</em>. Hackett Publishing.</li>
+            <li id="ref-Wade2022">Wade, T. (2022, February). Artificial persuasion: Ruled or ruined by self-made, unbounded, amoral advisors. <em>Substack</em>. Accessed: December 1, 2023. <a href="https://tedwade.substack.com/p/artificial-persuasion" target="_blank">https://tedwade.substack.com/p/artificial-persuasion</a></li>
+        </ol>
+    </section>
+
+    <div class="page-number" id="page-4">4</div>
+    <section id="appendix-a">
+        <h2>Appendix A: Zero Shot Profile Builder</h2>
+        <p>
+            <em>(Content for Appendix A not provided in OCR text. This section serves as a placeholder.)</em>
+        </p>
+    </section>
+
+    <div class="page-number" id="page-5">5</div>
+    <section id="appendix-b">
+        <h2>Appendix B: Sam Altman Profile</h2>
+        <p>
+            <em>(Content for Appendix B not provided in OCR text. This section serves as a placeholder.)</em>
+        </p>
+    </section>
+
+</article>
+<script>
+    // Simple script to update page numbers based on sections in this specific document.
+    const pageNumbers = {
+        'abstract': 1,
+        'introduction': 1, // Covers most of the main text
+        'references': 3,
+        'appendix-a': 4,
+        'appendix-b': 5
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const sectionId = entry.target.id;
+                if (pageNumbers[sectionId]) {
+                    document.querySelector('.page-number').textContent = pageNumbers[sectionId];
+                }
+            }
+        });
+    }, {
+        rootMargin: '0px 0px -50% 0px', // When section midpoint enters viewport
+        threshold: 0.1 // Trigger when 10% of the section is visible
+    });
+
+    // Observe both sections and the abstract div if it has an ID
+    document.querySelectorAll('section[id], .abstract[id]').forEach(element => {
+        observer.observe(element);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('.page-number').textContent = '1'; // Initialize to page 1
+    });
+
+</script>
+</body>
+</html>
